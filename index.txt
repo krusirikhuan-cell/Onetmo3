@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+
+<html lang="th">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>พิชิตคณิต O-NET 8 ด่าน + จำลองสอบ 20 ข้อ | ครูศิริขวัญ นามหนวด</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+
+    body { font-family: 'Kanit', 'Sarabun', sans-serif; background: linear-gradient(135deg, #e0f2fe 0%, #fce7f3 50%, #fef9c3 100%); min-height: 100vh; }
+
+    .glass-card { background: rgba(255,255,255,0.92); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.8); }
+
+    .stage-btn { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+
+    .stage-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.08); }
+
+    @media print {
+
+      body * { visibility: hidden; }
+
+      #certificate-area, #certificate-area * { visibility: visible; }
+
+      #certificate-area { position: fixed; left: 0; top: 0; width: 100%; background: white !important; }
+
+    }
+
+  </style>
+
+</head>
+
+<body class="text-slate-800 p-3 md:p-6">
+
+  <div class="max-w-5xl mx-auto">
+
+    <!-- Header -->
+
+    <header class="glass-card rounded-3xl p-4 md:p-6 mb-5 shadow-md flex flex-col md:flex-row items-center justify-between gap-4">
+
+      <div class="flex items-center gap-4">
+
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-400 to-indigo-500 text-white flex items-center justify-center text-2xl shadow">
+
+          <i class="fa-solid fa-graduation-cap"></i>
+
+        </div>
+
+        <div>
+
+          <h1 class="text-xl md:text-2xl font-bold text-indigo-900">ภารกิจพิชิตคณิต 8 ด่าน & จำลองสอบ สทศ. 20 ข้อ</h1>
+
+          <p class="text-sm text-slate-600">ผู้จัดทำ: <span class="font-semibold text-indigo-700">ครูศิริขวัญ นามหนวด</span> | <span class="font-semibold text-pink-600">โรงเรียนบ้านดอน</span></p>
+
+        </div>
+
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap justify-center">
+
+        <button onclick="goHome()" class="px-4 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-800 text-sm font-medium transition">
+
+          <i class="fa-solid fa-house mr-1"></i> หน้าหลัก
+
+        </button>
+
+        <button onclick="openTeacherModal()" class="px-4 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 text-sm font-medium transition">
+
+          <i class="fa-solid fa-gear mr-1"></i> ตั้งค่าครู
+
+        </button>
+
+        <button onclick="showLeaderboard()" class="px-4 py-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-sm font-medium transition">
+
+          <i class="fa-solid fa-trophy mr-1"></i> อันดับ Top 10
+
+        </button>
+
+      </div>
+
+    </header>
+
+    <!-- HOME VIEW -->
+
+    <main id="view-home" class="space-y-5">
+
+      <!-- Player Registration -->
+
+      <section class="glass-card rounded-3xl p-5 shadow-sm flex flex-col md:flex-row items-center gap-4 justify-between">
+
+        <div class="w-full md:w-2/3">
+
+          <label class="block text-sm font-medium text-slate-700 mb-1">
+
+            <i class="fa-solid fa-user-pen text-indigo-500 mr-1"></i> ลงทะเบียนชื่อนักเรียนก่อนเริ่มเล่น / จำลองสอบ
+
+          </label>
+
+          <div class="flex gap-2">
+
+            <input id="player-name" type="text" placeholder="เช่น ด.ช.ธนพล ใจดี ม.3/1" class="flex-1 rounded-xl border border-indigo-200 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+
+            <button onclick="savePlayerName()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-medium transition">บันทึก</button>
+
+          </div>
+
+          <p id="welcome-msg" class="text-xs text-emerald-700 mt-1.5 font-medium"></p>
+
+        </div>
+
+        <button onclick="startMockExam()" class="w-full md:w-auto px-6 py-4 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-bold shadow-lg text-center transition">
+
+          <i class="fa-solid fa-bolt mr-1"></i> เริ่มชุดจำลองสอบ 20 ข้อ
+
+          <span class="block text-xs font-normal opacity-90">สุ่มตามสัดส่วนคะแนน สทศ. (40% : 40% : 20%)</span>
+
+        </button>
+
+      </section>
+
+      <!-- NIETS Proportion Info -->
+
+      <section class="glass-card rounded-3xl p-5 shadow-sm">
+
+        <h2 class="text-base font-bold text-indigo-900 mb-3"><i class="fa-solid fa-chart-pie text-rose-500 mr-2"></i>สัดส่วนข้อสอบจำลอง 20 ข้อ (อิงโครงสร้าง สทศ.)</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-3">
+
+            <div class="font-bold text-sky-800">สาระที่ 1: จำนวนและพีชคณิต</div>
+
+            <div class="text-sky-700">สัดส่วน 40% = <b>8 ข้อ</b> (ด่าน 1–3)</div>
+
+          </div>
+
+          <div class="rounded-2xl bg-purple-50 border border-purple-200 p-3">
+
+            <div class="font-bold text-purple-800">สาระที่ 2: การวัดและเรขาคณิต</div>
+
+            <div class="text-purple-700">สัดส่วน 40% = <b>8 ข้อ</b> (ด่าน 4–6)</div>
+
+          </div>
+
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3">
+
+            <div class="font-bold text-amber-800">สาระที่ 3: สถิติและความน่าจะเป็น</div>
+
+            <div class="text-amber-700">สัดส่วน 20% = <b>4 ข้อ</b> (ด่าน 7–8)</div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- Stages 1-8 Grid -->
+
+      <section class="glass-card rounded-3xl p-5 shadow-sm">
+
+        <h2 class="text-lg font-bold text-indigo-900 mb-4"><i class="fa-solid fa-map-location-dot text-indigo-500 mr-2"></i>เลือกเล่นรายด่าน (ครบทั้ง 8 ด่าน)</h2>
+
+        <div id="stage-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+      </section>
+
+    </main>
+
+    <!-- QUIZ VIEW -->
+
+    <section id="view-quiz" class="hidden glass-card rounded-3xl p-5 md:p-7 shadow-md">
+
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3 mb-4">
+
+        <div>
+
+          <span id="quiz-badge" class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800 mb-1"></span>
+
+          <h2 id="quiz-title" class="text-lg md:text-xl font-bold text-slate-900"></h2>
+
+        </div>
+
+        <div class="flex items-center gap-3">
+
+          <div class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 font-bold text-sm border border-rose-200">
+
+            <i class="fa-regular fa-clock mr-1"></i> <span id="timer-display">00:00</span>
+
+          </div>
+
+          <div class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 font-bold text-sm border border-emerald-200">
+
+            คะแนน: <span id="score-display">0</span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="w-full bg-slate-200 rounded-full h-2.5 mb-5">
+
+        <div id="progress-bar" class="bg-gradient-to-r from-sky-400 to-indigo-500 h-2.5 rounded-full transition-all" style="width: 0%"></div>
+
+      </div>
+
+      <div class="mb-2 text-xs font-medium text-slate-500" id="question-meta"></div>
+
+      <p id="question-text" class="text-lg md:text-xl font-semibold text-slate-900 mb-5 leading-relaxed"></p>
+
+      <div id="choices-container" class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-5"></div>
+
+      <div id="feedback-box" class="hidden rounded-2xl p-4 mb-4 text-sm"></div>
+
+      <div class="flex justify-between items-center">
+
+        <button onclick="goHome()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-sm font-medium">ออกจากด่าน</button>
+
+        <button id="next-btn" onclick="nextQuestion()" class="hidden px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold">ข้อถัดไป <i class="fa-solid fa-arrow-right ml-1"></i></button>
+
+      </div>
+
+    </section>
+
+    <!-- RESULT & CERTIFICATE VIEW -->
+
+    <section id="view-result" class="hidden space-y-5">
+
+      <div class="glass-card rounded-3xl p-6 text-center shadow-md">
+
+        <div class="text-5xl mb-2" id="result-emoji">🎉</div>
+
+        <h2 class="text-2xl font-bold text-indigo-900">สรุปผลการทำภารกิจ</h2>
+
+        <p class="text-slate-600 mt-1" id="result-summary"></p>
+
+        <div id="result-breakdown" class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-5 text-sm"></div>
+
+        <div class="flex flex-wrap justify-center gap-3 mt-6">
+
+          <button onclick="printCertificate()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-semibold"><i class="fa-solid fa-print mr-1"></i> พิมพ์เกียรติบัตร (PDF)</button>
+
+          <button onclick="startMockExam()" class="px-5 py-2.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-white font-semibold"><i class="fa-solid fa-rotate-right mr-1"></i> สุ่มชุดใหม่ 20 ข้อ</button>
+
+          <button onclick="goHome()" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold"><i class="fa-solid fa-house mr-1"></i> กลับหน้าหลัก</button>
+
+        </div>
+
+      </div>
+
+      <!-- Printable Certificate -->
+
+      <div id="certificate-area" class="bg-white rounded-3xl p-8 md:p-12 border-8 border-double border-amber-400 text-center shadow-lg max-w-3xl mx-auto">
+
+        <p class="text-sm tracking-widest text-amber-600 font-bold">CERTIFICATE OF ACHIEVEMENT</p>
+
+        <h3 class="text-3xl font-bold text-indigo-900 mt-2">เกียรติบัตรฉบับนี้ขอมอบให้ไว้เพื่อแสดงว่า</h3>
+
+        <p id="cert-name" class="text-3xl font-bold text-pink-600 my-5 border-b-2 border-indigo-200 inline-block px-8 pb-1">-</p>
+
+        <p id="cert-desc" class="text-base text-slate-700 leading-relaxed max-w-xl mx-auto"></p>
+
+        <div class="mt-8 flex flex-col sm:flex-row justify-around items-center gap-6 text-sm">
+
+          <div>
+
+            <p class="font-bold text-indigo-900">ลงชื่อ........................................</p>
+
+            <p class="font-semibold mt-1">(ครูศิริขวัญ นามหนวด)</p>
+
+            <p class="text-slate-500">ครูผู้สอน โรงเรียนบ้านดอน</p>
+
+          </div>
+
+          <div>
+
+            <p class="text-slate-600">วันที่ออกเกียรติบัตร</p>
+
+            <p id="cert-date" class="font-semibold text-indigo-900 mt-1"></p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- LEADERBOARD VIEW -->
+
+    <section id="view-leaderboard" class="hidden glass-card rounded-3xl p-6 shadow-md">
+
+      <div class="flex justify-between items-center mb-4">
+
+        <h2 class="text-xl font-bold text-indigo-900"><i class="fa-solid fa-ranking-star text-amber-500 mr-2"></i>ทำเนียบคะแนนสูงสุด Top 10</h2>
+
+        <button onclick="clearLeaderboard()" class="text-xs px-3 py-1.5 rounded-lg bg-rose-100 text-rose-700 hover:bg-rose-200">ล้างข้อมูล</button>
+
+      </div>
+
+      <div class="overflow-x-auto">
+
+        <table class="w-full text-sm text-left">
+
+          <thead class="bg-indigo-50 text-indigo-900">
+
+            <tr>
+
+              <th class="p-3 rounded-tl-xl">อันดับ</th>
+
+              <th class="p-3">ชื่อผู้เล่น</th>
+
+              <th class="p-3">โหมด</th>
+
+              <th class="p-3">คะแนน</th>
+
+              <th class="p-3 rounded-tr-xl">วันที่</th>
+
+            </tr>
+
+          </thead>
+
+          <tbody id="leaderboard-body" class="divide-y divide-slate-100"></tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+  </div>
+
+  <!-- Teacher Settings Modal -->
+
+  <div id="teacher-modal" class="hidden fixed inset-0 bg-black/40 flex items-center justify-center p-4 z-50">
+
+    <div class="bg-white rounded-3xl p-6 w-full max-w-md shadow-2xl">
+
+      <h3 class="text-lg font-bold text-indigo-900 mb-4"><i class="fa-solid fa-sliders text-amber-500 mr-2"></i>แผงตั้งค่าสำหรับครูผู้สอน</h3>
+
+      <div class="space-y-4 text-sm">
+
+        <div>
+
+          <label class="block font-medium mb-1">เวลาสอบจำลอง 20 ข้อ (นาที)</label>
+
+          <input id="cfg-time" type="number" min="5" max="120" value="30" class="w-full border rounded-xl px-3 py-2" />
+
+        </div>
+
+        <div>
+
+          <label class="block font-medium mb-1">จำนวนข้อต่อด่าน (เล่นรายด่าน)</label>
+
+          <input id="cfg-stage-q" type="number" min="2" max="5" value="4" class="w-full border rounded-xl px-3 py-2" />
+
+        </div>
+
+        <div>
+
+          <label class="block font-medium mb-1">เสียงเอฟเฟกต์ (ปรบมือ / ลมพัด)</label>
+
+          <select id="cfg-sound" class="w-full border rounded-xl px-3 py-2">
+
+            <option value="on">เปิดเสียง</option>
+
+            <option value="off">ปิดเสียง</option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+      <div class="flex justify-end gap-2 mt-6">
+
+        <button onclick="closeTeacherModal()" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-700">ยกเลิก</button>
+
+        <button onclick="saveTeacherSettings()" class="px-5 py-2 rounded-xl bg-indigo-600 text-white font-semibold">บันทึกการตั้งค่า</button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    // =========================================================================
+
+    // 1. คลังข้อสอบครบ 8 ด่าน (จัดกลุ่มตาม 3 สาระของ สทศ.)
+
+    // =========================================================================
+
+    const STAGES = [
+
+      { id: 1, name: "ด่าน 1: จำนวนจริงและเลขยกกำลัง", domain: "สาระที่ 1", domainName: "จำนวนและพีชคณิต", color: "sky", icon: "fa-superscript" },
+
+      { id: 2, name: "ด่าน 2: อัตราส่วน ร้อยละ & ดอกเบี้ย", domain: "สาระที่ 1", domainName: "จำนวนและพีชคณิต", color: "blue", icon: "fa-percent" },
+
+      { id: 3, name: "ด่าน 3: สมการ อสมการ & พหุนาม", domain: "สาระที่ 1", domainName: "จำนวนและพีชคณิต", color: "indigo", icon: "fa-equals" },
+
+      { id: 4, name: "ด่าน 4: เส้นขนาน & มุมในรูปเรขาคณิต", domain: "สาระที่ 2", domainName: "การวัดและเรขาคณิต", color: "purple", icon: "fa-shapes" },
+
+      { id: 5, name: "ด่าน 5: ทฤษฎีบทพีทาโกรัส & ความคล้าย", domain: "สาระที่ 2", domainName: "การวัดและเรขาคณิต", color: "violet", icon: "fa-play" },
+
+      { id: 6, name: "ด่าน 6: พื้นที่ผิวและปริมาตร", domain: "สาระที่ 2", domainName: "การวัดและเรขาคณิต", color: "fuchsia", icon: "fa-cube" },
+
+      { id: 7, name: "ด่าน 7: สถิติและการวิเคราะห์ข้อมูล", domain: "สาระที่ 3", domainName: "สถิติและความน่าจะเป็น", color: "amber", icon: "fa-chart-column" },
+
+      { id: 8, name: "ด่าน 8: ความน่าจะเป็น", domain: "สาระที่ 3", domainName: "สถิติและความน่าจะเป็น", color: "orange", icon: "fa-dice" }
+
+    ];
+
+    const QUESTION_BANK = [
+
+      // ด่าน 1 (สาระที่ 1)
+
+      { stage: 1, domain: "จำนวนและพีชคณิต", q: "ค่าของ (2³ × 2⁴) ÷ 2⁵ เท่ากับเท่าใด", choices: ["2", "4", "8", "16"], ans: 1, exp: "2^(3+4-5) = 2² = 4" },
+
+      { stage: 1, domain: "จำนวนและพีชคณิต", q: "รากที่สองที่เป็นบวกของ 196 คือจำนวนใด", choices: ["12", "13", "14", "16"], ans: 2, exp: "14 × 14 = 196" },
+
+      { stage: 1, domain: "จำนวนและพีชคณิต", q: "ข้อใดเรียงลำดับจากน้อยไปมากได้ถูกต้อง", choices: ["-3, -5, 0, 2", "-5, -3, 0, 2", "0, -3, -5, 2", "-5, 0, -3, 2"], ans: 1, exp: "บนเส้นจำนวน -5 อยู่ซ้ายสุด ตามด้วย -3, 0, 2" },
+
+      { stage: 1, domain: "จำนวนและพีชคณิต", q: "เขียน 0.00045 ในรูปสัญกรณ์วิทยาศาสตร์ได้อย่างไร", choices: ["4.5 × 10⁻⁴", "4.5 × 10⁻³", "45 × 10⁻⁵", "0.45 × 10⁻³"], ans: 0, exp: "เลื่อนจุดไปทางขวา 4 ตำแหน่ง จึงได้ 4.5 × 10⁻⁴" },
+
+      // ด่าน 2 (สาระที่ 1)
+
+      { stage: 2, domain: "จำนวนและพีชคณิต", q: "เสื้อราคา 800 บาท ลดราคา 25% ต้องจ่ายเงินกี่บาท", choices: ["550 บาท", "600 บาท", "620 บาท", "650 บาท"], ans: 1, exp: "ลด 25% ของ 800 = 200 บาท จ่ายจริง 800 - 200 = 600 บาท" },
+
+      { stage: 2, domain: "จำนวนและพีชคณิต", q: "อัตราส่วน A : B = 2 : 5 ถ้า A = 12 แล้ว B มีค่าเท่าใด", choices: ["20", "25", "30", "35"], ans: 2, exp: "2×6 = 12 ดังนั้น 5×6 = 30" },
+
+      { stage: 2, domain: "จำนวนและพีชคณิต", q: "ฝากเงิน 10,000 บาท ดอกเบี้ยคงที่ 3% ต่อปี ครบ 2 ปี ได้ดอกเบี้ยกี่บาท", choices: ["300 บาท", "600 บาท", "609 บาท", "900 บาท"], ans: 1, exp: "I = P×r×t = 10,000 × 0.03 × 2 = 600 บาท" },
+
+      { stage: 2, domain: "จำนวนและพีชคณิต", q: "ขนมกล่องหนึ่งราคาทุน 40 บาท ขายได้กำไร 15% ขายไปกี่บาท", choices: ["44 บาท", "45 บาท", "46 บาท", "48 บาท"], ans: 2, exp: "กำไร 15% ของ 40 = 6 บาท ขายไป 46 บาท" },
+
+      // ด่าน 3 (สาระที่ 1)
+
+      { stage: 3, domain: "จำนวนและพีชคณิต", q: "แก้สมการ 3x - 7 = 14 ค่าของ x คือเท่าใด", choices: ["5", "6", "7", "8"], ans: 2, exp: "3x = 21 ดังนั้น x = 7" },
+
+      { stage: 3, domain: "จำนวนและพีชคณิต", q: "คำตอบของอสมการ 2x + 3 < 11 คือข้อใด", choices: ["x < 4", "x > 4", "x ≤ 4", "x < 7"], ans: 0, exp: "2x < 8 ⇒ x < 4" },
+
+      { stage: 3, domain: "จำนวนและพีชคณิต", q: "แยกตัวประกอบของ x² - 9 ได้ตามข้อใด", choices: ["(x-3)²", "(x+3)²", "(x-3)(x+3)", "(x-9)(x+1)"], ans: 2, exp: "ผลต่างกำลังสอง: a² - b² = (a-b)(a+b)" },
+
+      { stage: 3, domain: "จำนวนและพีชคณิต", q: "ถ้า y = 2x + 1 และ x = 5 แล้ว y มีค่าเท่าใด", choices: ["9", "10", "11", "12"], ans: 2, exp: "y = 2(5) + 1 = 11" },
+
+      // ด่าน 4 (สาระที่ 2)
+
+      { stage: 4, domain: "การวัดและเรขาคณิต", q: "ผลบวกของมุมภายในรูปสามเหลี่ยมเท่ากับกี่องศา", choices: ["90°", "180°", "270°", "360°"], ans: 1, exp: "มุมภายในของรูปสามเหลี่ยมรวมกันเท่ากับ 180° เสมอ" },
+
+      { stage: 4, domain: "การวัดและเรขาคณิต", q: "เส้นตรงสองเส้นขนานกัน มุมแย้งจะมีขนาดอย่างไร", choices: ["รวมกันได้ 90°", "รวมกันได้ 180°", "เท่ากัน", "ต่างกัน 45°"], ans: 2, exp: "สมบัติของเส้นขนาน: มุมแย้งมีขนาดเท่ากัน" },
+
+      { stage: 4, domain: "การวัดและเรขาคณิต", q: "รูปหกเหลี่ยมด้านเท่ามีผลบวกมุมภายในกี่องศา", choices: ["540°", "720°", "900°", "1,080°"], ans: 1, exp: "(6 - 2) × 180° = 720°" },
+
+      { stage: 4, domain: "การวัดและเรขาคณิต", q: "มุมตรงข้ามที่เกิดจากเส้นตรงสองเส้นตัดกันมีขนาดอย่างไร", choices: ["เท่ากัน", "รวมกันได้ 180°", "รวมกันได้ 90°", "เป็นมุมฉากเสมอ"], ans: 0, exp: "มุมตรงข้ามมีขนาดเท่ากันเสมอ" },
+
+      // ด่าน 5 (สาระที่ 2)
+
+      { stage: 5, domain: "การวัดและเรขาคณิต", q: "สามเหลี่ยมมุมฉากมีด้านประกอบมุมฉากยาว 6 ซม. และ 8 ซม. ด้านตรงข้ามมุมฉากยาวเท่าใด", choices: ["9 ซม.", "10 ซม.", "12 ซม.", "14 ซม."], ans: 1, exp: "c = √(6² + 8²) = √(36 + 64) = √100 = 10 ซม." },
+
+      { stage: 5, domain: "การวัดและเรขาคณิต", q: "ข้อใดเป็นชุดความยาวด้านของสามเหลี่ยมมุมฉาก", choices: ["3, 4, 6", "5, 12, 13", "4, 5, 7", "6, 7, 10"], ans: 1, exp: "5² + 12² = 25 + 144 = 169 = 13²" },
+
+      { stage: 5, domain: "การวัดและเรขาคณิต", q: "สามเหลี่ยมคล้ายสองรูป มีอัตราส่วนด้าน 1 : 3 ถ้าด้านหนึ่งของรูปเล็กยาว 4 ซม. รูปใหญ่ยาวเท่าใด", choices: ["7 ซม.", "8 ซม.", "12 ซม.", "16 ซม."], ans: 2, exp: "4 × 3 = 12 ซม." },
+
+      { stage: 5, domain: "การวัดและเรขาคณิต", q: "รูปสามเหลี่ยมมุมฉากมี c = 15, a = 9 ด้าน b ยาวเท่าใด", choices: ["10", "11", "12", "13"], ans: 2, exp: "b = √(15² - 9²) = √(225 - 81) = √144 = 12" },
+
+      // ด่าน 6 (สาระที่ 2)
+
+      { stage: 6, domain: "การวัดและเรขาคณิต", q: "ปริมาตรของทรงสี่เหลี่ยมมุมฉาก กว้าง 4 ยาว 5 สูง 6 ซม. คือเท่าใด", choices: ["60 ลบ.ซม.", "100 ลบ.ซม.", "120 ลบ.ซม.", "148 ลบ.ซม."], ans: 2, exp: "V = 4 × 5 × 6 = 120 ลบ.ซม." },
+
+      { stage: 6, domain: "การวัดและเรขาคณิต", q: "วงกลมรัศมี 7 ซม. มีเส้นรอบวงประมาณกี่เซนติเมตร (π ≈ 22/7)", choices: ["22 ซม.", "44 ซม.", "154 ซม.", "88 ซม."], ans: 1, exp: "C = 2πr = 2 × (22/7) × 7 = 44 ซม." },
+
+      { stage: 6, domain: "การวัดและเรขาคณิต", q: "พื้นที่วงกลมรัศมี 7 ซม. มีค่าประมาณเท่าใด (π ≈ 22/7)", choices: ["44 ตร.ซม.", "77 ตร.ซม.", "154 ตร.ซม.", "308 ตร.ซม."], ans: 2, exp: "A = πr² = (22/7) × 7 × 7 = 154 ตร.ซม." },
+
+      { stage: 6, domain: "การวัดและเรขาคณิต", q: "ทรงกระบอกมีพื้นที่ฐาน 50 ตร.ซม. สูง 8 ซม. มีปริมาตรเท่าใด", choices: ["200 ลบ.ซม.", "300 ลบ.ซม.", "400 ลบ.ซม.", "450 ลบ.ซม."], ans: 2, exp: "V = พื้นที่ฐาน × สูง = 50 × 8 = 400 ลบ.ซม." },
+
+      // ด่าน 7 (สาระที่ 3)
+
+      { stage: 7, domain: "สถิติและความน่าจะเป็น", q: "ค่าเฉลี่ยเลขคณิตของข้อมูล 4, 6, 8, 10, 12 เท่ากับเท่าใด", choices: ["6", "7", "8", "9"], ans: 2, exp: "(4+6+8+10+12) ÷ 5 = 40 ÷ 5 = 8" },
+
+      { stage: 7, domain: "สถิติและความน่าจะเป็น", q: "มัธยฐานของข้อมูล 3, 7, 9, 12, 15 คือจำนวนใด", choices: ["7", "9", "10", "12"], ans: 1, exp: "ข้อมูลเรียงแล้ว ค่ากลางคือ 9" },
+
+      { stage: 7, domain: "สถิติและความน่าจะเป็น", q: "ฐานนิยมของข้อมูล 2, 5, 5, 6, 7, 5, 8 คือจำนวนใด", choices: ["2", "5", "6", "7"], ans: 1, exp: "5 ซ้ำมากที่สุด (3 ครั้ง)" },
+
+      { stage: 7, domain: "สถิติและความน่าจะเป็น", q: "พิสัยของข้อมูล 11, 4, 19, 7, 15 เท่ากับเท่าใด", choices: ["11", "13", "15", "19"], ans: 2, exp: "พิสัย = ค่าสูงสุด - ค่าต่ำสุด = 19 - 4 = 15" },
+
+      // ด่าน 8 (สาระที่ 3)
+
+      { stage: 8, domain: "สถิติและความน่าจะเป็น", q: "โยนเหรียญ 1 เหรียญ 1 ครั้ง ความน่าจะเป็นที่จะออกหัวเท่ากับเท่าใด", choices: ["1/4", "1/3", "1/2", "1"], ans: 2, exp: "เหตุการณ์ที่สนใจ 1 จากทั้งหมด 2 = 1/2" },
+
+      { stage: 8, domain: "สถิติและความน่าจะเป็น", q: "ทอดลูกเต๋า 1 ลูก 1 ครั้ง ความน่าจะเป็นที่จะได้แต้มคู่คือเท่าใด", choices: ["1/6", "1/3", "1/2", "2/3"], ans: 2, exp: "แต้มคู่มี 3 หน้า (2,4,6) จาก 6 หน้า = 3/6 = 1/2" },
+
+      { stage: 8, domain: "สถิติและความน่าจะเป็น", q: "ในถุงมีลูกบอลแดง 3 ลูก น้ำเงิน 2 ลูก สุ่มหยิบ 1 ลูก ความน่าจะเป็นที่ได้สีแดงคือเท่าใด", choices: ["2/5", "3/5", "1/2", "1/3"], ans: 1, exp: "ทั้งหมด 5 ลูก สีแดง 3 ลูก = 3/5" },
+
+      { stage: 8, domain: "สถิติและความน่าจะเป็น", q: "ข้อใดกล่าวถูกต้องเกี่ยวกับค่าความน่าจะเป็น P(E)", choices: ["P(E) > 1 ได้", "P(E) < 0 ได้", "0 ≤ P(E) ≤ 1", "P(E) = 2 เมื่อแน่นอน"], ans: 2, exp: "ความน่าจะเป็นมีค่าอยู่ระหว่าง 0 ถึง 1 เสมอ" }
+
+    ];
+
+    // =========================================================================
+
+    // 2. สคริปต์สุ่มชุดจำลองสอบ 20 ข้อ ตามสัดส่วนคะแนน สทศ.
+
+    //    - จำนวนและพีชคณิต: 40% = 8 ข้อ
+
+    //    - การวัดและเรขาคณิต: 40% = 8 ข้อ
+
+    //    - สถิติและความน่าจะเป็น: 20% = 4 ข้อ
+
+    // =========================================================================
+
+    function shuffle(arr) {
+
+      const a = [...arr];
+
+      for (let i = a.length - 1; i > 0; i--) {
+
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [a[i], a[j]] = [a[j], a[i]];
+
+      }
+
+      return a;
+
+    }
+
+    function generateNIETSMockExam20() {
+
+      const quota = {
+
+        "จำนวนและพีชคณิต": 8,
+
+        "การวัดและเรขาคณิต": 8,
+
+        "สถิติและความน่าจะเป็น": 4
+
+      };
+
+      let selected = [];
+
+      for (const [domain, count] of Object.entries(quota)) {
+
+        const pool = shuffle(QUESTION_BANK.filter(q => q.domain === domain));
+
+        selected = selected.concat(pool.slice(0, count));
+
+      }
+
+      return shuffle(selected);
+
+    }
+
+    // =========================================================================
+
+    // 3. ระบบเสียง Web Audio API (ปรบมือเมื่อถูก / ลมพัดเมื่อผิด)
+
+    // =========================================================================
+
+    let soundEnabled = true;
+
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+
+    let audioCtx = null;
+
+    function ensureAudio() {
+
+      if (!audioCtx) audioCtx = new AudioCtx();
+
+    }
+
+    function playApplause() {
+
+      if (!soundEnabled) return;
+
+      ensureAudio();
+
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+
+        const osc = audioCtx.createOscillator();
+
+        const gain = audioCtx.createGain();
+
+        osc.type = "triangle";
+
+        osc.frequency.value = freq;
+
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime + idx * 0.08);
+
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + idx * 0.08 + 0.35);
+
+        osc.connect(gain); gain.connect(audioCtx.destination);
+
+        osc.start(audioCtx.currentTime + idx * 0.08);
+
+        osc.stop(audioCtx.currentTime + idx * 0.08 + 0.35);
+
+      });
+
+    }
+
+    function playWind() {
+
+      if (!soundEnabled) return;
+
+      ensureAudio();
+
+      const bufferSize = audioCtx.sampleRate * 0.45;
+
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+
+      const data = buffer.getChannelData(0);
+
+      for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+
+      const noise = audioCtx.createBufferSource();
+
+      noise.buffer = buffer;
+
+      const filter = audioCtx.createBiquadFilter();
+
+      filter.type = "bandpass";
+
+      filter.frequency.setValueAtTime(600, audioCtx.currentTime);
+
+      filter.frequency.exponentialRampToValueAtTime(220, audioCtx.currentTime + 0.45);
+
+      const gain = audioCtx.createGain();
+
+      gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.45);
+
+      noise.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
+
+      noise.start();
+
+    }
+
+    // =========================================================================
+
+    // 4. ตัวแปรสถานะและการทำงานของเกม
+
+    // =========================================================================
+
+    let playerName = localStorage.getItem("krukhwan_player") || "";
+
+    let cfgTimeMin = 30;
+
+    let cfgStageQ = 4;
+
+    let currentQuestions = [];
+
+    let currentIndex = 0;
+
+    let score = 0;
+
+    let modeLabel = "";
+
+    let domainStats = {};
+
+    let timerId = null;
+
+    let remainingSec = 0;
+
+    function init() {
+
+      renderStages();
+
+      if (playerName) {
+
+        document.getElementById("player-name").value = playerName;
+
+        document.getElementById("welcome-msg").textContent = ยินดีต้อนรับค่ะคุณ ${playerName} พร้อมลุยได้เลย!;
+
+      }
+
+    }
+
+    function renderStages() {
+
+      const grid = document.getElementById("stage-grid");
+
+      grid.innerHTML = STAGES.map(s => `
+
+        <button onclick="startStage(${s.id})" class="stage-btn text-left p-4 rounded-2xl border border-${s.color}-200 bg-${s.color}-50/80 hover:bg-${s.color}-100">
+
+          <div class="flex items-center justify-between mb-2">
+
+            <span class="w-9 h-9 rounded-xl bg-${s.color}-500 text-white flex items-center justify-center">
+
+              <i class="fa-solid ${s.icon}"></i>
+
+            </span>
+
+            <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-white text-${s.color}-700">${s.domain}</span>
+
+          </div>
+
+          <div class="font-bold text-slate-800 text-sm">${s.name}</div>
+
+          <div class="text-xs text-slate-500 mt-0.5">${s.domainName}</div>
+
+        </button>
+
+      `).join("");
+
+    }
+
+    function savePlayerName() {
+
+      const val = document.getElementById("player-name").value.trim();
+
+      if (!val) return alert("กรุณาพิมพ์ชื่อนักเรียนก่อนนะคะ");
+
+      playerName = val;
+
+      localStorage.setItem("krukhwan_player", val);
+
+      document.getElementById("welcome-msg").textContent = บันทึกชื่อเรียบร้อย: ${playerName};
+
+    }
+
+    function switchView(id) {
+
+      ["view-home", "view-quiz", "view-result", "view-leaderboard"].forEach(v => {
+
+        document.getElementById(v).classList.toggle("hidden", v !== id);
+
+      });
+
+    }
+
+    function goHome() {
+
+      clearInterval(timerId);
+
+      switchView("view-home");
+
+    }
+
+    function startStage(stageId) {
+
+      if (!playerName) {
+
+        savePlayerName();
+
+        if (!playerName) return;
+
+      }
+
+      const st = STAGES.find(s => s.id === stageId);
+
+      currentQuestions = shuffle(QUESTION_BANK.filter(q => q.stage === stageId)).slice(0, cfgStageQ);
+
+      modeLabel = st.name;
+
+      beginQuiz(5 * 60, โหมดรายด่าน (${st.domain}), st.name);
+
+    }
+
+    function startMockExam() {
+
+      if (!playerName) {
+
+        savePlayerName();
+
+        if (!playerName) return;
+
+      }
+
+      currentQuestions = generateNIETSMockExam20();
+
+      modeLabel = "จำลองสอบ สทศ. 20 ข้อ";
+
+      beginQuiz(cfgTimeMin * 60, "สุ่มตามสัดส่วน สทศ. (40:40:20)", "ชุดจำลองสอบ O-NET 20 ข้อ");
+
+    }
+
+    function beginQuiz(seconds, badge, title) {
+
+      currentIndex = 0;
+
+      score = 0;
+
+      domainStats = {
+
+        "จำนวนและพีชคณิต": { correct: 0, total: 0 },
+
+        "การวัดและเรขาคณิต": { correct: 0, total: 0 },
+
+        "สถิติและความน่าจะเป็น": { correct: 0, total: 0 }
+
+      };
+
+      document.getElementById("quiz-badge").textContent = badge;
+
+      document.getElementById("quiz-title").textContent = title;
+
+      document.getElementById("score-display").textContent = "0";
+
+      switchView("view-quiz");
+
+      clearInterval(timerId);
+
+      remainingSec = seconds;
+
+      updateTimerDisplay();
+
+      timerId = setInterval(() => {
+
+        remainingSec--;
+
+        updateTimerDisplay();
+
+        if (remainingSec <= 0) finishQuiz();
+
+      }, 1000);
+
+      renderQuestion();
+
+    }
+
+    function updateTimerDisplay() {
+
+      const m = String(Math.floor(Math.max(0, remainingSec) / 60)).padStart(2, "0");
+
+      const s = String(Math.max(0, remainingSec) % 60).padStart(2, "0");
+
+      document.getElementById("timer-display").textContent = ${m}:${s};
+
+    }
+
+    function renderQuestion() {
+
+      const item = currentQuestions[currentIndex];
+
+      document.getElementById("progress-bar").style.width = ${(currentIndex / currentQuestions.length) * 100}%;
+
+      document.getElementById("question-meta").textContent = ข้อที่ ${currentIndex + 1} / ${currentQuestions.length}  |  ด่าน ${item.stage}  |  ${item.domain};
+
+      document.getElementById("question-text").textContent = item.q;
+
+      document.getElementById("feedback-box").classList.add("hidden");
+
+      document.getElementById("next-btn").classList.add("hidden");
+
+      const letters = ["ก", "ข", "ค", "ง"];
+
+      document.getElementById("choices-container").innerHTML = item.choices.map((c, idx) => `
+
+        <button onclick="selectAnswer(${idx})" id="choice-${idx}" class="text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-indigo-400 hover:bg-indigo-50 transition font-medium">
+
+          <span class="inline-block w-7 h-7 rounded-full bg-indigo-100 text-indigo-800 text-center leading-7 font-bold mr-2">${letters[idx]}</span> ${c}
+
+        </button>
+
+      `).join("");
+
+    }
+
+    function selectAnswer(idx) {
+
+      const item = currentQuestions[currentIndex];
+
+      domainStats[item.domain].total++;
+
+      document.querySelectorAll("#choices-container button").forEach(b => b.disabled = true);
+
+      const fb = document.getElementById("feedback-box");
+
+      fb.classList.remove("hidden");
+
+      if (idx === item.ans) {
+
+        score++;
+
+        domainStats[item.domain].correct++;
+
+        playApplause();
+
+        document.getElementByIdchoice-${idx}).classList.add("border-emerald-500", "bg-emerald-50");
+
+        fb.className = "rounded-2xl p-4 mb-4 text-sm bg-emerald-50 border border-emerald-200 text-emerald-900";
+
+        fb.innerHTML = <b>✅ ถูกต้องเก่งมากค่ะ!</b> เฉลย: ${item.exp};
+
+      } else {
+
+        playWind();
+
+        document.getElementByIdchoice-${idx}).classList.add("border-rose-500", "bg-rose-50");
+
+        document.getElementByIdchoice-${item.ans}).classList.add("border-emerald-500", "bg-emerald-50");
+
+        fb.className = "rounded-2xl p-4 mb-4 text-sm bg-rose-50 border border-rose-200 text-rose-900";
+
+        fb.innerHTML = <b>❌ ยังไม่ถูกนะคะ</b> เฉลย: ${item.exp};
+
+      }
+
+      document.getElementById("score-display").textContent = score;
+
+      const nextBtn = document.getElementById("next-btn");
+
+      nextBtn.textContent = currentIndex === currentQuestions.length - 1 ? "ดูสรุปผล & เกียรติบัตร" : "ข้อถัดไป";
+
+      nextBtn.classList.remove("hidden");
+
+    }
+
+    function nextQuestion() {
+
+      currentIndex++;
+
+      if (currentIndex < currentQuestions.length) renderQuestion();
+
+      else finishQuiz();
+
+    }
+
+    function finishQuiz() {
+
+      clearInterval(timerId);
+
+      const total = currentQuestions.length;
+
+      const pct = Math.round((score / total) * 100);
+
+      saveScore(playerName, modeLabel, ${score}/${total} (${pct}%), pct);
+
+      document.getElementById("result-emoji").textContent = pct >= 80 ? "🏆" : pct >= 50 ? "👏" : "💪";
+
+      document.getElementById("result-summary").textContent = ${playerName} ทำได้ ${score} จาก ${total} ข้อ (${pct}%);
+
+      const bd = document.getElementById("result-breakdown");
+
+      bd.innerHTML = Object.entries(domainStats)
+
+        .filter(([_, v]) => v.total > 0)
+
+        .map(([k, v]) => `
+
+          <div class="rounded-2xl bg-indigo-50 p-3 border border-indigo-100">
+
+            <div class="font-bold text-indigo-900">${k}</div>
+
+            <div class="text-indigo-700">${v.correct} / ${v.total} ข้อ (${Math.round((v.correct/v.total)*100)}%)</div>
+
+          </div>
+
+        `).join("");
+
+      document.getElementById("cert-name").textContent = playerName;
+
+      document.getElementById("cert-desc").textContent = ได้เข้าร่วมทำแบบฝึกทักษะและจำลองสอบในรายการ "${modeLabel}" ได้คะแนน ${score} เต็ม ${total} คะแนน (คิดเป็นร้อยละ ${pct}) ขอให้มีความก้าวหน้าทางการเรียนคณิตศาสตร์ยิ่ง ๆ ขึ้นไป;
+
+      document.getElementById("cert-date").textContent = new Date().toLocaleDateString("th-TH", { year: "numeric", month: "long", day: "numeric" });
+
+      switchView("view-result");
+
+    }
+
+    function printCertificate() {
+
+      window.print();
+
+    }
+
+    // Leaderboard Top 10
+
+    function saveScore(name, mode, text, pct) {
+
+      const list = JSON.parse(localStorage.getItem("krukhwan_leaderboard") || "[]");
+
+      list.push({ name, mode, text, pct, date: new Date().toLocaleDateString("th-TH") });
+
+      list.sort((a, b) => b.pct - a.pct);
+
+      localStorage.setItem("krukhwan_leaderboard", JSON.stringify(list.slice(0, 10)));
+
+    }
+
+    function showLeaderboard() {
+
+      const list = JSON.parse(localStorage.getItem("krukhwan_leaderboard") || "[]");
+
+      const tbody = document.getElementById("leaderboard-body");
+
+      tbody.innerHTML = list.length ? list.map((r, i) => `
+
+        <tr class="hover:bg-slate-50">
+
+          <td class="p-3 font-bold">${i + 1}</td>
+
+          <td class="p-3">${r.name}</td>
+
+          <td class="p-3 text-slate-600">${r.mode}</td>
+
+          <td class="p-3 font-semibold text-emerald-700">${r.text}</td>
+
+          <td class="p-3 text-slate-500">${r.date}</td>
+
+        </tr>
+
+      ).join("") : <tr><td colspan="5" class="p-6 text-center text-slate-400">ยังไม่มีข้อมูลคะแนน</td></tr>`;
+
+      switchView("view-leaderboard");
+
+    }
+
+    function clearLeaderboard() {
+
+      if (confirm("ต้องการล้างตารางอันดับทั้งหมดใช่หรือไม่?")) {
+
+        localStorage.removeItem("krukhwan_leaderboard");
+
+        showLeaderboard();
+
+      }
+
+    }
+
+    // Teacher Modal
+
+    function openTeacherModal() { document.getElementById("teacher-modal").classList.remove("hidden"); }
+
+    function closeTeacherModal() { document.getElementById("teacher-modal").classList.add("hidden"); }
+
+    function saveTeacherSettings() {
+
+      cfgTimeMin = parseInt(document.getElementById("cfg-time").value, 10) || 30;
+
+      cfgStageQ = parseInt(document.getElementById("cfg-stage-q").value, 10) || 4;
+
+      soundEnabled = document.getElementById("cfg-sound").value === "on";
+
+      closeTeacherModal();
+
+      alert("บันทึกการตั้งค่าเรียบร้อยค่ะ");
+
+    }
+
+    init();
+
+  </script>
+
+</body>
+
+</html>
